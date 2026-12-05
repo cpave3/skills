@@ -615,6 +615,24 @@ Size guide: SKILL.md at most about 90 lines; each reference at most about 150 li
 
 ---
 
+## (g) Cameron's decisions (2026-12-05)
+
+Answers to the open questions in (f):
+
+1. **Compose.** Keep impeccable installed. clean-ui is the lean check on every UI change and runs `impeccable detect` when it is installed.
+2. **Gradients: as proposed.** Gradient text, unsanctioned purple/indigo/violet gradients, and more than one decorative gradient per view are Hard. Anything else is a Smell.
+3. **Marketing pages: relax some checks.** On a marketing page that was asked for, the strict visual signals (gradients, hero layout, display fonts) drop to Smell. Accessibility and invented stats (C10) stay Hard.
+4. **No DESIGN.md: seed on bigger changes.** Create a seed from existing code in the same change when the change adds tokens, pages or components. On small fixes, note that it is missing.
+5. **Format: Google DESIGN.md spec, including Voice & Content Strategy.**
+6. **Ship `scripts/slop-scan.sh`.** It always exits 0 and lists candidates by signal ID.
+7. **Screenshot check: reviews and new pages only**, when a browser tool is available.
+8. **Slop catalogue loads at the gate step only.**
+9. **House defaults with no DESIGN.md:** sentence case; avoid "we" in errors (Apple style). *Not asked:* whether Inter and system fonts are fine for product UI. The recommendation (yes) stands until Cameron says otherwise.
+10. **Sanctions: Smell and Context only.** DESIGN.md may sanction those with a recorded reason. Hard signals can never be sanctioned.
+11. **Name: keep `clean-ui`.**
+
+---
+
 ## Sources
 
 ### Local files
