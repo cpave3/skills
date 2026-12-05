@@ -23,7 +23,13 @@ export function Landing() {
       <div className="bg-[#F4F1EA] p-[13px]">Cream</div>
       <div className="bg-[url('/grid.svg')]">Grid</div>
       <Sparkles /> AI
-      <div className="rounded-xl bg-indigo-50 p-3"><Rocket /></div>
+      {features.map((f) => (
+        <div key={f.title}>
+          <div className="rounded-xl bg-indigo-50 p-3"><f.icon /></div>
+          <h3>{f.title}</h3>
+          <p>{f.description}</p>
+        </div>
+      ))}
       <Card><Card>Nested</Card></Card>
       <span>01</span>
       <p style={{ fontFamily: "Space Grotesk" }}>Display</p>
