@@ -1,0 +1,4 @@
+/* Clean fixture, CSS half. */
+.toast { transition: opacity 150ms ease-out, transform 150ms ease-out; }
+.input:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
