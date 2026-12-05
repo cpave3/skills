@@ -12,7 +12,8 @@
 set -uo pipefail
 
 if ! command -v rg >/dev/null 2>&1; then
-  echo "slop-scan: ripgrep (rg) not found. Check the signals in references/slop.md by hand."
+  echo "slop-scan: ripgrep (rg) is not on PATH, so NO signal was checked."
+  echo "slop-scan: install ripgrep, or check every signal in references/slop.md by hand."
   exit 0
 fi
 
@@ -47,9 +48,22 @@ if [ "${#FILES[@]}" -eq 0 ]; then
   exit 0
 fi
 
-echo "slop-scan: ${#FILES[@]} file(s) scanned."
+echo "slop-scan: ${#FILES[@]} file(s) scanned with $(rg --version | head -n 1)."
 FOUND=()
+ERRS=()
 MAX_LINES=40
+ERRF=$(mktemp)
+trap 'rm -f "$ERRF"' EXIT
+
+# scan ID RG-ARGS...: run rg over the files into OUT. A ripgrep error (exit 2,
+# such as a pattern this rg version rejects) is recorded in ERRS, so a check
+# that could not run is reported rather than read as "no hits".
+scan() {
+  local id=$1
+  shift
+  OUT=$(rg -n -H --no-heading --max-columns 240 --max-columns-preview "$@" -- "${FILES[@]}" 2>"$ERRF")
+  if [ $? -eq 2 ]; then ERRS+=("$id: $(head -n 1 "$ERRF")"); fi
+}
 
 emit() { # id, title, output
   [ -z "$3" ] && return
@@ -66,7 +80,8 @@ emit() { # id, title, output
 check() {
   local id=$1 title=$2 pattern=$3
   shift 3
-  emit "$id" "$title" "$(rg -n -H --no-heading --max-columns 240 --max-columns-preview "$@" -e "$pattern" -- "${FILES[@]}" 2>/dev/null)"
+  scan "$id" "$@" -e "$pattern"
+  emit "$id" "$title" "$OUT"
 }
 
 # A double quote, single quote or backtick: the start of a string literal.
@@ -109,9 +124,8 @@ check V5 "Glassmorphism" \
   'backdrop-blur|backdrop-filter:\s*blur|backdropFilter|bg-white/(5|10|15|20)\b|border-white/(5|10|20)\b'
 check V6 "Thick coloured side border" \
   'border-[lrse]-([2-9]|\[)|border-(left|right|inline-start|inline-end)(-width)?:\s*([2-9]|\d{2,})px|border(Left|Right|InlineStart|InlineEnd)(Width)?:\s*["\x27]?([2-9]|\d{2,})px'
-v9=$(rg -n -H --no-heading --max-columns 240 --max-columns-preview -e 'animate-(pulse|ping)\b' -- "${FILES[@]}" 2>/dev/null |
-  rg -v -i 'skeleton|loading|placeholder')
-emit V9 "Pulsing status dots" "$v9"
+scan V9 -e 'animate-(pulse|ping)\b'
+emit V9 "Pulsing status dots" "$(printf '%s' "$OUT" | rg -v -i 'skeleton|loading|placeholder')"
 check V10 "Second-generation default palette" \
   '#(f4f1ea|f5f0e8|faf7f2|d97757|cc785c|0b0b0b|0a0a0a)\b' -i
 check V11 "Decorative backgrounds and marquees" \
@@ -163,18 +177,20 @@ and no prefers-reduced-motion handling anywhere under $root"
 fi
 
 # ---- Accessibility ----
-a1=$(rg -n -H --no-heading --max-columns 240 --max-columns-preview -e 'outline-none|outline:\s*(none|0)\b' -- "${FILES[@]}" 2>/dev/null |
-  rg -v 'focus-visible|focus:|focus-within|aria-selected:|data-\[highlighted')
-emit A1 "Focus outline removed" "$a1"
-a2=$(rg -n -H --no-heading --max-columns 240 --max-columns-preview -e '<button[^>]*>\s*<(svg|[A-Z]\w*Icon|Icon)\b' -- "${FILES[@]}" 2>/dev/null |
-  rg -v 'aria-label|aria-labelledby|sr-only|visually-hidden')
-emit A2 "Icon-only control with no name" "$a2"
+scan A1 -e 'outline-none|outline:\s*(none|0)\b'
+emit A1 "Focus outline removed" "$(printf '%s' "$OUT" | rg -v 'focus-visible|focus:|focus-within|aria-selected:|data-\[highlighted')"
+scan A2 -e '<button[^>]*>\s*<(svg|[A-Z]\w*Icon|Icon)\b'
+emit A2 "Icon-only control with no name" "$(printf '%s' "$OUT" | rg -v 'aria-label|aria-labelledby|sr-only|visually-hidden')"
 
 # ---- DESIGN.md drift ----
 check D1 "Raw value outside the tokens" \
   '(bg|text|border|fill|stroke|from|to|via|shadow|ring)-\[#[0-9a-fA-F]{3,8}\]|(^|[\s"\x27\x60:])(p|m|px|py|pt|pb|pl|pr|mx|my|mt|mb|ml|mr|gap|gap-x|gap-y|space-x|space-y|text|rounded)-\[\d+(\.\d+)?(px|rem)\]'
 
 echo
+if [ "${#ERRS[@]}" -gt 0 ]; then
+  echo "slop-scan: ripgrep failed on these checks, so they were NOT run; check them by hand:"
+  printf '  %s\n' "${ERRS[@]}"
+fi
 if [ "${#FILES[@]}" -gt 0 ] && [ "${#FOUND[@]}" -eq 0 ]; then
   echo "slop-scan: no candidates. Run the manual checks in references/slop.md."
 else
