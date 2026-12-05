@@ -49,10 +49,12 @@ Delete the string and the element that held it. An empty subtitle slot, a footer
 
 When the brief promises a behaviour the stranger does need to know about, show it at the moment it matters and as something they can act on: the undo action after the delete, the retention period on the delete dialog.
 
+At a high-stakes moment (a failure, a payment, a deletion, a submitted form) the stranger does need reassurance, and it comes from facts: what happened, what is kept, and what happens next. "We saved your answers. They will be available for 30 days." passes the test. "Don't worry, your data is safe." fails it.
+
 ## Requested copy
 
 When the user asks for specific wording, or for a page whose job is to sell (a landing page, a pricing page, an app store listing), write what they asked for. The stranger test still applies to every string they did not ask for.
 
 ## Check
 
-List every user-visible string you added or changed, including strings in the slots above. Put each one through the stranger test. Each string either passes or is deleted with its element.
+List every user-visible string you added or changed, including strings in the slots above. Put each one through the stranger test. Each string either passes or is deleted with its element. The scan's C1 and C8 hits are a starting list; they find the stock phrases, and the test finds the rest.
