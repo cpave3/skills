@@ -39,6 +39,7 @@ export function Landing() {
       <p>Successfully saved!</p>
       <p>Here you can simply manage everything. Please note this is just easy.</p>
       <p>It's seamless and effortless.</p>
+      <footer>Built with Hugo. Processed client-side with WebAssembly.</footer>
       <input className="outline-none" />
       <button><XIcon /></button>
       <div className="rounded-lg" /><div className="rounded-lg" /><div className="rounded-lg" /><div className="rounded-lg" />

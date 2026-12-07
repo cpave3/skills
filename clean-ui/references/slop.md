@@ -31,13 +31,22 @@ A scan hit is a candidate. Read the line, decide whether the signal is really th
 
 **C7 Over-celebratory success** · Hard. Ship object + past-tense verb ("Saved", "Invite sent"), with Undo when it applies. Replaces "Successfully saved!", "🎉 All done!", "Your product has been successfully updated".
 
-**C8 Filler helper text** · Hard. Ship nothing in that slot; the heading and controls already say it. Replaces "Here you can…", "This page lets you…", "Settings: configure your preferences below", "In order to…", "Feel free to…". This is the stranger test from reassuring-copy.md.
+**C8 Filler helper text** · Hard. Ship nothing in that slot; the heading and controls already say it. Replaces "Here you can…", "This page lets you…", "Settings: configure your preferences below", "In order to…", "Feel free to…", and an echo hint, which restates its button's label ("Add a reference to…" under an "Add a reference" button). A disabled button relabelled as an instruction ("Select items to import" in place of "Import") is the same misuse; [states.md](states.md) owns the fix. This is the stranger test from reassuring-copy.md. (Scan: the stock phrases; echo hints and instruction labels are *manual*.)
 
 **C9 Template headline** · Smell. Ship a headline only this product could carry: name the object and the outcome. Replaces "Unlock the power of…", "Supercharge your…", "Everything you need to…", "X made simple", "Say goodbye to…", "It's not just X, it's Y", and three-word aphorisms ("Fast. Simple. Yours.").
 
 **C10 Invented proof** · Hard everywhere. Ship only numbers, quotes, logos and ratings the user supplied. Where the layout needs one, ship a marked placeholder (`[CUSTOMER QUOTE: supply]`) and list it in the hand-back. Replaces "Trusted by 10,000+ teams", "99.9% uptime", star-rated quotes from "Sarah K.", logo walls of made-up companies. Fake reviews and testimonials are unlawful under the FTC's 2024 rule.
 
 **C11 Template chrome** · Smell. Ship a heading that stands alone. Replaces a tracked all-caps eyebrow above every heading, `A · B · C` meta strings, `→` appended to every link and button, and em dashes as decoration.
+
+**C12 Context leakage** · Hard in product UI, Smell on marketing pages. Ship what the stranger can do or needs to know, in their words. Replaces copy that comes from the build or the prompt instead of the user's task:
+
+- the stack or the architecture: "Built with Hugo", "Processed client-side with WebAssembly", "Real services, no mocks", "Powered by…";
+- the brief leaking into a heading: "One campus. One app.";
+- server-side state written as the user's, where they can't act on it: "Your upload is in the queue", "Not processed yet";
+- a data-model value used as a label: "Save 3 contacts as known people" from `relation: known`. Ship the name the screen already gives that group.
+
+To spot it, ask where each string came from: the stranger's task, or the code, the schema or the prompt. The stranger never saw the last three, so their words mean nothing on screen. C1 calms a worry the brief raised; C12 repeats the brief's own vocabulary or the build's. "No signup required" is C1; "Built with Hugo" is C12. The scan finds stack words in UI strings; the other three forms are *manual*.
 
 ## Visual
 
@@ -57,7 +66,7 @@ A scan hit is a candidate. Read the line, decide whether the signal is really th
 
 **V8 One radius and one shadow on everything** · Smell. Ship radius and elevation that follow hierarchy: flat by default, raised only for things that move or float, concentric radii when nested (inner radius ≤ outer). The scan flags a change where one radius class covers 80% or more of its uses.
 
-**V9 Pulsing status dots** · Smell. Ship status only where it changes a decision, as text plus icon. Animation is for live state that is changing now.
+**V9 Default-state badges and pulsing dots** · Smell. Ship a badge or pill only for a state that is not the default and that changes what the user decides, as text plus icon: "Error", "Disconnected", "Syncing · 3 left". Replaces a badge on a permanent or normal state: "Active" on something that is always active while the user is signed in, "Verified" on the product's own logo, "Live", "Synced" or "System ready" on a static page. Animate a badge or dot only while a process is in flight, and stop when it ends. To spot it, ask what else the badge could say. If the state can't change, or a change would not alter what the user does, delete the badge. (Scan: pulsing dots; badges are *manual*.)
 
 **V10 Second-generation defaults** · Context. Cream (`#F4F1EA`) with a serif display and terracotta (`#D97757`); near-black (`#0B0B0B`) with one acid or neon accent; hairline rules at zero radius. These replaced purple as the new defaults. Ship them only when the request or DESIGN.md chose them.
 
@@ -71,7 +80,7 @@ A scan hit is a candidate. Read the line, decide whether the signal is really th
 
 **L2 Template hero** · Smell, *manual*. Ship the product's real object or output first, with one primary action. Replaces the centred chip, giant headline with one accented word, grey subhead, a primary and ghost "Learn more" pair, and "No credit card required" under them.
 
-**L3 Nested cards and everything-in-a-card** · Hard for a card inside a card; Smell for card-wrapping by habit. Ship grouping by space, headings and dividers. Keep cards for objects the user can select, move or open.
+**L3 Nested cards, everything-in-a-card, fingernail tabs** · Hard for a card inside a card; Smell for card-wrapping by habit and for a fingernail tab. Ship grouping by space, headings and dividers. Keep cards for objects the user can select, move or open, and put a card's label or status inside it, as text. A fingernail tab is a coloured tab or notch sticking out of a card's top edge; it is *manual*, and its screenshot cue is a small coloured shape breaking the card's top border.
 
 **L4 Hero-metric template** · Smell, *manual*. Ship numbers in the context that explains them. Replaces a big number, a small label and an accent bar, repeated in a row. Often comes with C10.
 
