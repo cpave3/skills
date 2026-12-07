@@ -40,8 +40,9 @@ Each file in [`references/`](references/) owns its rules, examples and check.
 2. Read slop.md. Settle every scan hit, then check each element and string you added or changed against the signals marked *manual*.
 3. For a new page, when a browser tool is available, look at the render in light and dark themes, at phone and desktop widths, using the screenshot cues in slop.md.
 4. Run the Check section of every file you read in step 2.
+5. Last, ask of each element, string, style and animation you added or changed: does this choice exist only to show it could be made? Delete it.
 
-Done when every Hard and a11y signal is fixed, every Smell and Context signal is fixed or carries its sanction or reason, and every Check passes.
+Done when every Hard and a11y signal is fixed, every Smell and Context signal is fixed or carries its sanction or reason, every Check passes, and nothing is left that exists only to show it could be made.
 
 **Step 4: Keep DESIGN.md current.** Follow "Seed one" and "Keep it current" in design-md.md. Done when DESIGN.md and the change agree, or each drift is listed for the hand-back.
 
