@@ -4,7 +4,7 @@ Anything that loads, can be empty, can fail, or destroys data has a designed ver
 
 ## Interactive states
 
-Every interactive element has default, hover, focus-visible, pressed, and disabled states, plus loading, error and selected where they apply. A disabled control whose reason is not obvious says why beside it; often the better choice is to leave it enabled and explain on use.
+Every interactive element has default, hover, focus-visible, pressed, and disabled states, plus loading, error and selected where they apply. A disabled control whose reason is not obvious says why beside it; often the better choice is to leave it enabled and explain on use. A disabled button keeps its action label ("Import") and puts the reason beside it ("Select the items to import"). It is never relabelled as the instruction ("Select items to import" on the button itself), because the label names the action in every state.
 
 ## Loading
 

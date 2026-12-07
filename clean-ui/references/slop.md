@@ -31,7 +31,7 @@ A scan hit is a candidate. Read the line, decide whether the signal is really th
 
 **C7 Over-celebratory success** · Hard. Ship object + past-tense verb ("Saved", "Invite sent"), with Undo when it applies. Replaces "Successfully saved!", "🎉 All done!", "Your product has been successfully updated".
 
-**C8 Filler helper text** · Hard. Ship nothing in that slot; the heading and controls already say it. Replaces "Here you can…", "This page lets you…", "Settings: configure your preferences below", "In order to…", "Feel free to…". This is the stranger test from reassuring-copy.md.
+**C8 Filler helper text** · Hard. Ship nothing in that slot; the heading and controls already say it. Replaces "Here you can…", "This page lets you…", "Settings: configure your preferences below", "In order to…", "Feel free to…", and an echo hint, which restates its button's label ("Add a reference to…" under an "Add a reference" button). A disabled button relabelled as an instruction ("Select items to import" in place of "Import") is the same misuse; [states.md](states.md) owns the fix. This is the stranger test from reassuring-copy.md. (Scan: the stock phrases; echo hints and instruction labels are *manual*.)
 
 **C9 Template headline** · Smell. Ship a headline only this product could carry: name the object and the outcome. Replaces "Unlock the power of…", "Supercharge your…", "Everything you need to…", "X made simple", "Say goodbye to…", "It's not just X, it's Y", and three-word aphorisms ("Fast. Simple. Yours.").
 
