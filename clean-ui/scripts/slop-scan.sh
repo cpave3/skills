@@ -110,6 +110,8 @@ check C10 "Invented social proof" \
   '(trusted|loved|used) by [0-9][0-9,.]*\s*[kKmM+]*\s*\+?\s*(users|teams|customers|developers|companies|people|businesses)|\bjoin [0-9][0-9,.]*[kKmM+]* |[0-9.]+% (uptime|faster|satisfaction)|★{3,}|testimonial' -i
 check C11 "Template chrome (eyebrows, arrows, dot separators)" \
   'uppercase[^"\x27]*tracking-(wide|wider|widest|\[)|tracking-(wide|wider|widest|\[)[^"\x27]*uppercase|\s·\s|→\s*(<|["\x27\x60]|$)'
+check C12 "Context leakage (stack and build words in UI text)" \
+  "(>|${Q})[^<>\x22\x27\x60]*\b(built (with|using|on)|powered by|client[- ]side|server[- ]side|no mocks?|real services|web ?assembly)\b" -i
 
 # ---- Visual ----
 check V1 "Decorative gradient" \

@@ -57,4 +57,4 @@ When the user asks for specific wording, or for a page whose job is to sell (a l
 
 ## Check
 
-List every user-visible string you added or changed, including strings in the slots above. Put each one through the stranger test. Each string either passes or is deleted with its element. The scan's C1 and C8 hits are a starting list; they find the stock phrases, and the test finds the rest.
+List every user-visible string you added or changed, including strings in the slots above. Put each one through the stranger test. Each string either passes or is deleted with its element. The scan's C1, C8 and C12 hits are a starting list; they find the stock phrases, and the test finds the rest.

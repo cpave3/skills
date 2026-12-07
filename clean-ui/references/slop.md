@@ -39,6 +39,15 @@ A scan hit is a candidate. Read the line, decide whether the signal is really th
 
 **C11 Template chrome** · Smell. Ship a heading that stands alone. Replaces a tracked all-caps eyebrow above every heading, `A · B · C` meta strings, `→` appended to every link and button, and em dashes as decoration.
 
+**C12 Context leakage** · Hard in product UI, Smell on marketing pages. Ship what the stranger can do or needs to know, in their words. Replaces copy that comes from the build or the prompt instead of the user's task:
+
+- the stack or the architecture: "Built with Hugo", "Processed client-side with WebAssembly", "Real services, no mocks", "Powered by…";
+- the brief leaking into a heading: "One campus. One app.";
+- server-side state written as the user's, where they can't act on it: "Your upload is in the queue", "Not processed yet";
+- a data-model value used as a label: "Save 3 contacts as known people" from `relation: known`. Ship the name the screen already gives that group.
+
+To spot it, ask where each string came from: the stranger's task, or the code, the schema or the prompt. The stranger never saw the last three, so their words mean nothing on screen. C1 calms a worry the brief raised; C12 repeats the brief's own vocabulary or the build's. "No signup required" is C1; "Built with Hugo" is C12. The scan finds stack words in UI strings; the other three forms are *manual*.
+
 ## Visual
 
 **V1 Decorative gradient** · Hard for more than one decorative gradient in a view, and for a purple, indigo, violet or fuchsia gradient unless DESIGN.md sanctions it; Smell for any other decorative gradient. Ship a flat surface from the palette. A gradient that carries data (a heat-map ramp) is not this signal.

@@ -1,6 +1,7 @@
 // Clean fixture: ordinary product UI. run.sh expects no candidates here.
 import { TrashIcon } from "./icons";
 
+// Rendered client-side: a build note in a comment, not UI text.
 export function TaskList({ tasks, onDelete }: Props) {
   if (tasks.length === 0) {
     return (
