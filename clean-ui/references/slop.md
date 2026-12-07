@@ -80,7 +80,7 @@ To spot it, ask where each string came from: the stranger's task, or the code, t
 
 **L2 Template hero** · Smell, *manual*. Ship the product's real object or output first, with one primary action. Replaces the centred chip, giant headline with one accented word, grey subhead, a primary and ghost "Learn more" pair, and "No credit card required" under them.
 
-**L3 Nested cards and everything-in-a-card** · Hard for a card inside a card; Smell for card-wrapping by habit. Ship grouping by space, headings and dividers. Keep cards for objects the user can select, move or open.
+**L3 Nested cards, everything-in-a-card, fingernail tabs** · Hard for a card inside a card; Smell for card-wrapping by habit and for a fingernail tab. Ship grouping by space, headings and dividers. Keep cards for objects the user can select, move or open, and put a card's label or status inside it, as text. A fingernail tab is a coloured tab or notch sticking out of a card's top edge; it is *manual*, and its screenshot cue is a small coloured shape breaking the card's top border.
 
 **L4 Hero-metric template** · Smell, *manual*. Ship numbers in the context that explains them. Replaces a big number, a small label and an accent bar, repeated in a row. Often comes with C10.
 
