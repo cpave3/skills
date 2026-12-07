@@ -66,7 +66,7 @@ To spot it, ask where each string came from: the stranger's task, or the code, t
 
 **V8 One radius and one shadow on everything** · Smell. Ship radius and elevation that follow hierarchy: flat by default, raised only for things that move or float, concentric radii when nested (inner radius ≤ outer). The scan flags a change where one radius class covers 80% or more of its uses.
 
-**V9 Pulsing status dots** · Smell. Ship status only where it changes a decision, as text plus icon. Animation is for live state that is changing now.
+**V9 Default-state badges and pulsing dots** · Smell. Ship a badge or pill only for a state that is not the default and that changes what the user decides, as text plus icon: "Error", "Disconnected", "Syncing · 3 left". Replaces a badge on a permanent or normal state: "Active" on something that is always active while the user is signed in, "Verified" on the product's own logo, "Live", "Synced" or "System ready" on a static page. Animate a badge or dot only while a process is in flight, and stop when it ends. To spot it, ask what else the badge could say. If the state can't change, or a change would not alter what the user does, delete the badge. (Scan: pulsing dots; badges are *manual*.)
 
 **V10 Second-generation defaults** · Context. Cream (`#F4F1EA`) with a serif display and terracotta (`#D97757`); near-black (`#0B0B0B`) with one acid or neon accent; hairline rules at zero radius. These replaced purple as the new defaults. Ship them only when the request or DESIGN.md chose them.
 

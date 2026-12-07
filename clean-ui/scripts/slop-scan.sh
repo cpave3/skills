@@ -127,7 +127,7 @@ check V5 "Glassmorphism" \
 check V6 "Thick coloured side border" \
   'border-[lrse]-([2-9]|\[)|border-(left|right|inline-start|inline-end)(-width)?:\s*([2-9]|\d{2,})px|border(Left|Right|InlineStart|InlineEnd)(Width)?:\s*["\x27]?([2-9]|\d{2,})px'
 scan V9 -e 'animate-(pulse|ping)\b'
-emit V9 "Pulsing status dots" "$(printf '%s' "$OUT" | rg -v -i 'skeleton|loading|placeholder')"
+emit V9 "Pulsing status dots (default-state badges are manual)" "$(printf '%s' "$OUT" | rg -v -i 'skeleton|loading|placeholder')"
 check V10 "Second-generation default palette" \
   '#(f4f1ea|f5f0e8|faf7f2|d97757|cc785c|0b0b0b|0a0a0a)\b' -i
 check V11 "Decorative backgrounds and marquees" \
